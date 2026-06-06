@@ -1,0 +1,16 @@
+# Ignore environment variable files
+.env
+*.env
+
+# Ignore local SQLite database
+*.sqlite3
+db.sqlite3
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore virtual environments
+env/
+venv/
+.venv/

@@ -1,0 +1,211 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - StockMaster</title>
+    <style>
+        /* Base Page Setup & Center Alignment */
+        body {
+            background-color: #020617; /* Dark slate-950 background */
+            color: #f8fafc; /* Light text slate-50 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        /* Centered Card Container */
+        .edit-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #0f172a; /* Slate-900 surface block */
+            border: 1px solid #1e293b; /* Subtle dark border */
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header Section */
+        .form-header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 16px;
+        }
+
+        .form-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            /* Gradient text replacement for basic CSS compatibility */
+            color: #60a5fa; 
+        }
+
+        .form-subtitle {
+            margin: 6px 0 0 0;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .current-item {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        /* Form Controls styling */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            text-transform: capitalize;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            background-color: #020617;
+            border: 1px solid #1e293b;
+            color: #f8fafc;
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6; /* Blue highlight border */
+        }
+
+        /* Interactive Buttons */
+        .actions-stack {
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-align: center;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-submit {
+            background-color: #3b82f6;
+            color: #020617;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-cancel {
+            background-color: #020617;
+            color: #94a3b8;
+            border: 1px solid #1e293b;
+        }
+
+        .btn-cancel:hover {
+            background-color: #1e293b;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Centered Edit Container -->
+    <div class="edit-container">
+        
+        <!-- Header -->
+        <div class="form-header">
+            <h1 class="form-title">Update Product</h1>
+            <!-- DJANGO LOGIC PLACEHOLDER: Displaying current item name -->
+            <p class="form-subtitle">Editing: <span class="current-item">{{ get_item.product_name }}</span></p>
+        </div>
+
+        <!-- Form Setup -->
+
+        <form action="{% url 'edit_item' get_item.id%}" method="POST">
+            {% csrf_token%}
+            <!-- DJANGO LOGIC PLACEHOLDER: {% csrf_token %} -->
+            
+            <div class="form-group">
+                <label>Product Name</label>
+
+                <!-- DJANGO LOGIC PLACEHOLDER: value="{{ item.name }}" -->
+                <input type="text" name="name" required value="{{get_item.product_name}}">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <!-- DJANGO LOGIC PLACEHOLDER: value="{{ item.quantity }}" -->
+                    <input type="number" name="quantity" required value="{{get_item.quantity}}" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Unit Price ($)</label>
+                    <!-- DJANGO LOGIC PLACEHOLDER: value="{{ item.price }}" -->
+                    <input type="number" name="price" step="0.01" required value="{{get_item.price}}" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+            <select name="category">
+                <option value="electronics" {% if get_item.product_category == 'electronics' %}selected{% endif %}>Electronics</option>
+                
+                <option value="apparel" {% if get_item.product_category == 'apparel' %}selected{% endif %}>Apparel & Clothing</option>
+                
+                <option value="office" {% if get_item.product_category == 'office' %}selected{% endif %}>Office Supplies</option>
+                
+                <option value="home" {% if get_item.product_category == 'home' %}selected{% endif %}>Home & Kitchen</option>
+                
+                <option value="other" {% if get_item.product_category == 'other' %}selected{% endif %}>Other</option>
+            </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions-stack">
+                <button type="submit" class="btn btn-submit">Save Changes</button>
+                
+                <!-- DJANGO LOGIC PLACEHOLDER: href Back to dashboard route -->
+                <a href="{% url 'home'%}" class="btn btn-cancel">Cancel & Go Back</a>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>
